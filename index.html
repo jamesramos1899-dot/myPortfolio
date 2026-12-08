@@ -81,11 +81,11 @@
         <p class="now"><span class="dot"></span> 4th-year BSIT · Dean's Lister · UCLM · Mandaue City, Cebu</p>
         <p>
           I'm a <mark>full-stack developer</mark> and 4th-year IT student who builds web and mobile apps end to end —
-          interfaces in <mark>React</mark> &amp; Tailwind, backends in <mark>Node.js</mark>, Express, Laravel &amp; PHP,
-          and data in MySQL, PostgreSQL / Supabase &amp; MongoDB.
+          interfaces in <mark>React</mark> &amp; Tailwind, backends in <mark>Node.js</mark>, Express, <mark>ASP.NET Core</mark> (C#), Laravel &amp; PHP,
+          and data in MySQL, SQL Server, PostgreSQL / Supabase &amp; MongoDB.
         </p>
         <p>
-          So far I've built six projects, from a QR ordering system to <mark>HeritageBot</mark>, our AI-powered capstone.
+          So far I've built seven projects, from a QR ordering system to <mark>HeritageBot</mark>, our AI-powered capstone, and <mark>DevDesk</mark>, an IT help desk.
           My next step is an <mark>OJT / internship</mark>, where I can learn how real teams
           build and ship software.
         </p>
@@ -113,9 +113,9 @@
         <dl class="si-list">
           <div class="si-row"><dt>school</dt><dd>BSIT · University of Cebu Lapu-Lapu and Mandaue</dd></div>
           <div class="si-row"><dt>year</dt><dd><span class="si-meter"><i></i><i></i><i></i><i class="now"></i></span> 4th year — final stretch</dd></div>
-          <div class="si-row"><dt>projects</dt><dd><b class="si-num" data-to="6">0</b> built &amp; shipped · incl. an AI capstone</dd></div>
-          <div class="si-row"><dt>toolbox</dt><dd><b class="si-num" data-to="29">0</b> tools · react · node · laravel · mysql …</dd></div>
-          <div class="si-row"><dt>stack</dt><dd>react · node.js · express · laravel · supabase<span class="si-caret">▌</span></dd></div>
+          <div class="si-row"><dt>projects</dt><dd><b class="si-num" data-to="7">0</b> built &amp; shipped · incl. an AI capstone</dd></div>
+          <div class="si-row"><dt>toolbox</dt><dd><b class="si-num" data-to="34">0</b> tools · react · node · asp.net · laravel · mysql …</dd></div>
+          <div class="si-row"><dt>stack</dt><dd>react · node.js · express · asp.net core · laravel<span class="si-caret">▌</span></dd></div>
           <div class="si-row"><dt>events</dt><dd><span class="si-nw">PSITE 7 ICT Congress 2026</span> · <span class="si-nw">UCLM ICT Student Congress 2024–2026</span> · <span class="si-nw">CASH 3.0 2026</span></dd></div>
           <div class="si-row"><dt>honors</dt><dd><span class="si-nw">Dean's Lister (2025)</span> · <span class="si-nw">TOPCIT Level 2 (2026)</span> · <span class="si-nw">IBM SkillsBuild (2025)</span></dd></div>
           <div class="si-row"><dt>status</dt><dd class="si-status"><span class="live-dot"></span> open for OJT / internship</dd></div>
@@ -143,8 +143,8 @@
           </p>
           <p>
             Today I work as a <strong>full-stack developer</strong> — I can take an idea from a rough sketch to a working
-            system: <strong>React, Node.js, Express, Laravel and PHP</strong>, databases like PostgreSQL / Supabase, MySQL and
-            MongoDB, plus JWT and OTP authentication, role-based access and Stripe payments. Before code, I started as a
+            system: <strong>React, Node.js, Express, ASP.NET Core (C#), Laravel and PHP</strong>, databases like PostgreSQL / Supabase,
+            MySQL, SQL Server and MongoDB, plus JWT and OTP authentication, role-based access and Stripe payments. Before code, I started as a
             designer, so I care about how things look as much as how they work.
           </p>
         </div>
@@ -176,6 +176,7 @@
           <li><button class="pitem" role="tab" data-p="3"><span class="pnum">04</span><span class="pname">aistay<small>AISTAY · Hotel Booking</small></span><span class="pbar"></span></button></li>
           <li><button class="pitem" role="tab" data-p="4"><span class="pnum">05</span><span class="pname">heritagebot<small>HeritageBot · AI Capstone</small></span><span class="pbar"></span></button></li>
           <li><button class="pitem" role="tab" data-p="5"><span class="pnum">06</span><span class="pname">barangay<small>Barangay Management System</small></span><span class="pbar"></span></button></li>
+          <li><button class="pitem" role="tab" data-p="6"><span class="pnum">07</span><span class="pname">devdesk<small>DevDesk · IT Help Desk</small></span><span class="pbar"></span></button></li>
         </ol>
 
         <!-- browser window -->
@@ -272,6 +273,22 @@
                 <span class="bjwt"><i class="fas fa-shield-halved"></i> JWT · resident</span>
               </div>
             </div>
+
+            <!-- 07: an IT ticket goes from pending to resolved while the activity log fills -->
+            <div class="scene s-desk">
+              <div class="tkt">
+                <p class="tkt-head"><span>ticket #1042</span><span class="tkt-pri">critical</span></p>
+                <p class="tkt-title">Cannot connect to VPN</p>
+                <p class="tkt-meta">network · mark m. · sales</p>
+                <p class="tkt-status"><span id="deskStatus" class="s-pending">pending</span><span class="tkt-who" id="deskWho">unassigned</span></p>
+              </div>
+              <ol class="tlog" id="deskLog">
+                <li><b>mark</b> opened the ticket</li>
+                <li><b>admin</b> assigned it to tom</li>
+                <li><b>tom</b> → in progress</li>
+                <li><b>tom</b> → resolved ✓</li>
+              </ol>
+            </div>
           </div>
 
           <div class="pinfo">
@@ -302,6 +319,13 @@
           <h3>Looking for: Software Development OJT</h3>
           <p>Open to internship opportunities — eager to learn from a real dev team and contribute.</p>
           <p class="diff"><span class="pending">~ ojt</span><span class="pending">~ real-team experience</span></p>
+        </li>
+        <li class="commit">
+          <span class="node"></span>
+          <div class="c-meta"><code class="hash">4e7d2b9</code><span class="ref">tag: dec-2026</span><span class="when">dec 2026</span></div>
+          <h3>DevDesk — IT help desk in C# &amp; ASP.NET Core</h3>
+          <p>Built a full-stack ticketing system: employees file IT tickets, admins assign technicians, and every change is logged. A C# ASP.NET Core Web API with EF Core and SQL Server, JWT/BCrypt auth for three roles, CSV reports and Swagger docs, with a React front end.</p>
+          <p class="diff"><span>+ devdesk</span><span>+ c#</span><span>+ asp.net-core</span><span>+ sql-server</span></p>
         </li>
         <li class="commit">
           <span class="node"></span>
@@ -349,6 +373,7 @@
         <span><i class="fab fa-css3-alt"></i> CSS3</span>
         <span><i class="fab fa-js"></i> JavaScript</span>
         <span><i class="fab fa-java"></i> Java</span>
+        <span><i class="fas fa-hashtag"></i> C#</span>
         <span><i class="fas fa-c"></i> C</span>
         <span><i class="fas fa-table"></i> SQL</span>
         <span><i class="fab fa-react"></i> React</span>
@@ -359,9 +384,11 @@
         <span><i class="fab fa-node-js"></i> Node.js</span>
         <span><i class="fas fa-server"></i> Express</span>
         <span><i class="fab fa-php"></i> PHP</span>
+        <span><i class="fas fa-layer-group"></i> ASP.NET Core</span>
         <span><i class="fab fa-laravel"></i> Laravel</span>
         <span><i class="fas fa-plug"></i> REST APIs</span>
         <span><i class="fas fa-database"></i> MySQL</span>
+        <span><i class="fas fa-database"></i> SQL Server</span>
         <span><i class="fas fa-database"></i> PostgreSQL</span>
         <span><i class="fas fa-cubes"></i> Supabase</span>
         <span><i class="fas fa-leaf"></i> MongoDB</span>
@@ -371,7 +398,9 @@
         <span><i class="fab fa-git-alt"></i> Git</span>
         <span><i class="fab fa-github"></i> GitHub</span>
         <span><i class="fas fa-code"></i> VS Code</span>
+        <span><i class="fas fa-laptop-code"></i> Visual Studio</span>
         <span><i class="fas fa-paper-plane"></i> Postman</span>
+        <span><i class="fas fa-book-open"></i> Swagger</span>
         <span><i class="fas fa-caret-up"></i> Vercel</span>
         <span><i class="fab fa-figma"></i> Figma</span>
       </div>
