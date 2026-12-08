@@ -309,24 +309,38 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       stack: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS'],
     },
     {
-      slug: 'nihongo', title: 'Nihongo Learning Platform', type: 'learning platform',
+      slug: 'nihongo', title: 'Nihongo Learning Platform', type: 'learning platform · aug 2026',
       problem: 'Learning Japanese on your own is hard to stay consistent with.',
-      built: ['Structured lessons that build on each other', 'Quizzes to check what you actually remember', 'Progress tracking to keep learners motivated'],
-      stack: ['JavaScript', 'HTML/CSS', 'UI/UX'],
+      built: ['Interactive lessons for Hiragana, Katakana, Kanji, vocabulary and grammar', 'Scored quizzes, progress tracking and achievements to keep learners going', 'An admin panel for managing lessons, quizzes and users'],
+      stack: ['PHP', 'MySQL', 'JavaScript', 'CSS'],
     },
     {
-      slug: 'e-commerce', title: 'E-Commerce App', type: 'online store',
+      slug: 'e-commerce', title: 'E-Commerce Web Application', type: 'online store · oct–nov 2025',
       problem: 'Every online store needs the same solid core: products, a cart, and a checkout that just works.',
-      built: ['Product catalog', 'Shopping cart and user accounts', 'A complete checkout flow, built from scratch'],
-      stack: ['Frontend', 'Backend', 'MySQL'],
+      built: ['Product catalog with categories and brands, cart, checkout and order history', 'Stripe payments and secure authentication with password reset', 'A Filament admin panel for running the store'],
+      stack: ['Laravel', 'Livewire', 'Filament', 'Tailwind CSS'],
     },
     {
-      slug: 'hotel-booking', title: 'Hotel Book Management', type: 'management system',
+      slug: 'aistay', title: 'AISTAY: Hotel Booking Management System', type: 'full-stack web app · apr–may 2026',
       problem: 'Tracking rooms and reservations by hand leads to mistakes and double bookings.',
-      built: ['Real-time room availability', 'Reservation management', 'An admin dashboard for day-to-day operations'],
-      stack: ['PHP', 'MySQL', 'CRUD'],
+      built: ['Room search, reservations, guest reviews and support messaging', 'JWT authentication with role-based access control', 'Stripe payments and Cloudinary image storage'],
+      stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    },
+    {
+      slug: 'heritagebot', title: 'HeritageBot: AI-Based Historical Narrative Generator', type: 'capstone · jun–nov 2026',
+      problem: 'Visitors walk past Cebu heritage sites like Fort San Pedro and Magellan\'s Cross without knowing the stories behind them.',
+      built: ['A GPS-aware mobile app that generates AI historical narratives grounded in a source-backed knowledge base (RAG), with translation and text-to-speech', 'I designed the interfaces for all three roles — tourist, community contributor and administrator — covering maps, journals, submissions, content review and analytics', 'I led system planning (use cases, workflows, ER diagrams) and co-authored the research manuscript'],
+      stack: ['Flutter', 'Firebase', 'Gemini AI'],
+      link: 'https://github.com/diereil/heritagebot-hesit8',
+    },
+    {
+      slug: 'barangay', title: 'Barangay Management System', type: 'full-stack web app · nov 2026',
+      problem: 'Residents queue at the barangay hall just to request a clearance and then have no idea when it will be ready.',
+      built: ['A resident portal for Barangay Clearance, Residency and Indigency requests, with status tracking and PDF downloads', 'An admin dashboard for residents, officials, events and approvals', 'JWT authentication plus CSV and print reports'],
+      stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MySQL'],
     },
   ];
+  const GH = 'https://github.com/jamesramos1899-dot';
   const items = $$('.pitem', root), scenes = $$('.scene', root);
   const el = id => document.getElementById(id);
   let active = -1, timer = null, paused = false;
@@ -347,6 +361,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     p.built.forEach(t => { const li = document.createElement('li'); li.textContent = t; el('pBuilt').appendChild(li); });
     el('pStack').innerHTML = '';
     p.stack.forEach(t => { const s = document.createElement('span'); s.textContent = t; el('pStack').appendChild(s); });
+    el('pLink').href = p.link || GH;
     const info = $('.pinfo', root);
     info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
     sceneStart[i]();
@@ -441,7 +456,54 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     }, 900);
   };
 
-  const sceneStart = [sQR, sJP, sShop, sHotel];
+  /* ---------- scene 5: heritagebot GPS story ---------- */
+  let hbTimer = null, hbType = null;
+  const HB = [
+    { stage: 'nearby', dist: '600 m', x: 22, y: 130, text: 'You are close to Fort San Pedro, the oldest triangular bastion fort in the Philippines [H1].' },
+    { stage: 'approaching', dist: '180 m', x: 22, y: 50, text: 'Built by the Spanish to guard Cebu\'s harbor, its walls later served as a school and a garden [H2].' },
+    { stage: 'arrived ✓', dist: 'you are here', x: 113, y: 29, text: 'Welcome! Stand by the bastion and picture galleons arriving centuries ago [H1][H2].' },
+  ];
+  const sHeritage = () => {
+    clearInterval(hbTimer); clearInterval(hbType);
+    const s = $('.s-heritage', root), me = el('hbMe'), txt = el('hbText');
+    let k = 0;
+    const step = () => {
+      const i = k % HB.length, st = HB[i];
+      const narrow = matchMedia('(max-width:480px)').matches;
+      s.classList.toggle('arrived', i === 2);
+      el('hbStage').textContent = st.stage; el('hbDist').textContent = st.dist;
+      me.style.left = (narrow && i === 2 ? 85 : st.x) + 'px'; me.style.top = st.y + 'px';
+      clearInterval(hbType);
+      let n = 0;
+      txt.textContent = '';
+      hbType = setInterval(() => {
+        n += 2;
+        txt.innerHTML = st.text.slice(0, n).replace(/\[H\d\]/g, m => '<b>' + m + '</b>');
+        if (n >= st.text.length) clearInterval(hbType);
+      }, 30);
+      k++;
+    };
+    step();
+    hbTimer = setInterval(step, 2600);
+  };
+
+  /* ---------- scene 6: barangay request status ---------- */
+  let brgyTimer = null;
+  const sBrgy = () => {
+    clearInterval(brgyTimer);
+    const steps = $$('#brgySteps li'), pdf = el('brgyPdf');
+    let k = 0;
+    const step = () => {
+      const i = k % (steps.length + 1);   // one extra beat holding the finished state
+      steps.forEach((s, j) => { s.classList.toggle('done', j < i || (i >= steps.length - 1 && j === steps.length - 1)); s.classList.toggle('cur', j === i && i < steps.length - 1); });
+      pdf.classList.toggle('on', i >= steps.length - 1);
+      k++;
+    };
+    step();
+    brgyTimer = setInterval(step, 1300);
+  };
+
+  const sceneStart = [sQR, sJP, sShop, sHotel, sHeritage, sBrgy];
   select(0);
 })();
 
@@ -557,25 +619,29 @@ function addMsg(log, { text, who, me, when }) {
   const log = $('#askLog'), form = $('#askForm'), input = $('#askInput');
   const KB = [
     { k: /\b(hi|hello|hey|yo|kumusta|musta)\b/, a: "Hey! 👋 I'm James's portfolio assistant. Ask me about his projects, stack, certifications, or how to reach him." },
-    { k: /experience|blueberry|immersion|senior high|shs|worked|work exp/, a: "Experience so far:\n• Work immersion at Blueberry Digital Labs (senior high school) — worked on interlinking & design\n• 4 years of BSIT at UCLM, building 4 full projects\n• Now looking for a Software Development OJT / internship" },
-    { k: /stack|tech|language|skill|tool|know|use/, a: "James works across the stack:\n• Frontend — HTML, CSS, JavaScript, React, Bootstrap, Tailwind\n• Backend — PHP, Node.js, REST APIs\n• Database & tools — MySQL, Git/GitHub, VS Code, Figma" },
-    { k: /project|built|build|portfolio|work on|made/, a: "He's built 4 main projects:\n• Mini QR Ordering System — scan a table QR & order from your phone\n• Nihongo Learning Platform — Japanese lessons, quizzes & progress tracking\n• E-Commerce App — catalog, cart, accounts & checkout\n• Hotel Book Management — availability, reservations & admin dashboard" },
+    { k: /resume|résumé|\bcv\b/, a: "You can open James's résumé (PDF) from the \"View my résumé\" button at the top of the page, the 📄 icon in the dock, or the footer." },
+    { k: /experience|blueberry|template\.net|designer|worked|work exp/, a: "Experience so far:\n• Designer at Blueberry Digital Labs (2023) — templates, layouts and visual content for Template.net, used by a global user base\n• HeritageBot capstone (2026) — UI design for all three user roles, system planning, and co-author of the research manuscript\n• 6 full-stack projects at UCLM\n• Now looking for a Software Development OJT / internship" },
+    { k: /dean|honor|topcit|award/, a: "Honors:\n• Dean's Lister — Academic Excellence Award, University of Cebu (2025)\n• TOPCIT Level 2 Certified — Test of Practical Competency in IT (2026)" },
+    { k: /stack|tech|language|skill|tool|know|use/, a: "James works across the stack:\n• Languages — JavaScript, PHP, Java, C, SQL\n• Frontend — React, Vite, Tailwind CSS, Livewire\n• Backend — Node.js, Express, Laravel, REST APIs\n• Data — PostgreSQL, Supabase, MySQL, MongoDB\n• Auth & integrations — JWT, bcrypt, OTP, role-based access, Stripe, Cloudinary\n• Tools — Git/GitHub, VS Code, Postman, Vercel" },
+    { k: /heritage|capstone|fort san pedro|magellan|tour guide|flutter|gemini/, a: "HeritageBot is James's capstone (Jun–Nov 2026): a GPS-aware mobile app that generates AI historical narratives for Cebu heritage sites, grounded in a source-backed knowledge base (RAG), with translation and text-to-speech. James designed the interfaces for all three roles (tourist, community contributor, administrator), led system planning (use cases, workflows, ER diagrams) and co-authored the research manuscript. Built with Flutter, Firebase and Gemini AI." },
+    { k: /barangay|clearance|indigency|residency/, a: "The Barangay Management System (Nov 2026) is a resident portal for Barangay Clearance, Residency and Indigency requests with status tracking and PDF downloads, plus an admin dashboard for residents, officials, events and approvals. JWT auth and CSV/print reports. Built with React, Vite, Tailwind, Node.js, Express and MySQL." },
+    { k: /project|built|build|portfolio|work on|made/, a: "He's built 6 projects:\n• HeritageBot — AI capstone: GPS-aware heritage narratives (Flutter, Firebase, Gemini)\n• Barangay Management System — resident requests & admin dashboard (React, Node, MySQL)\n• Nihongo Learning Platform — Japanese lessons, scored quizzes & admin panel (PHP, MySQL)\n• AISTAY — hotel booking with JWT, Stripe & Cloudinary (React, Node, MongoDB)\n• E-Commerce Web App — store with Stripe & Filament admin (Laravel, Livewire)\n• Mini QR Ordering System — scan a table QR & order from your phone" },
     { k: /qr|order|restaurant|menu/, a: "The Mini QR Ordering System lets diners scan a QR code at their table, browse the menu and order straight from their phone — no app install. Built with PHP, MySQL and JavaScript." },
-    { k: /nihongo|japan|日本/, a: "The Nihongo Learning Platform is an interactive way to learn Japanese — structured lessons, quizzes and progress tracking. James is learning 日本語 himself!" },
-    { k: /hotel|booking|reserv/, a: "Hotel Book Management handles real-time room availability, reservations, and an admin dashboard for operations. PHP + MySQL CRUD system." },
-    { k: /e-?commerce|shop|store|cart/, a: "The E-Commerce App is a full online store: product catalog, shopping cart, user accounts and a complete checkout flow, built from scratch." },
-    { k: /cert|psite|ict|congress|ibm|skillsbuild|bitcoin|bch|cash/, a: "Certificates & events:\n• CASH 3.0 — International Bitcoin Cash Conference (Aug 1–2, 2026, Summit Hotel Cebu)\n• Cebu ICT Student Congress 2026 — PSITE Central Visayas (Apr 30, 2026)\n• 12th UC CCS ICT Congress 2026 (Apr 22, 2026)\n• IBM SkillsBuild — Data Fundamentals badge (Nov 26, 2025): data analytics, data science and visualizing data with IBM Watson Studio\nYou can view all of them in the certifications section." },
-    { k: /ojt|intern|hire|hiring|available|job|work with|opportunit/, a: "Yes! James is actively looking for a Software Development internship / OJT. Best way to reach him: jamesramos101604@gmail.com" },
+    { k: /nihongo|japan|日本/, a: "The Nihongo Learning Platform (Aug 2026) teaches Hiragana, Katakana, Kanji, vocabulary and grammar, with scored quizzes, progress tracking, achievements and an admin panel. Built with PHP, MySQL and JavaScript. James is learning 日本語 himself!" },
+    { k: /aistay|hotel|booking|reserv/, a: "AISTAY (Apr–May 2026) is a full-stack hotel booking platform: room search, reservations, guest reviews and support messaging, with JWT auth and role-based access, Stripe payments and Cloudinary storage. Built with React, Node.js, Express and MongoDB." },
+    { k: /e-?commerce|shop|store|cart|laravel/, a: "The E-Commerce Web App (Oct–Nov 2025) is an online store with a product catalog, categories, brands, cart, checkout and order history, Stripe payments, password reset, and a Filament admin panel. Built with Laravel, Livewire, Filament and Tailwind CSS." },
+    { k: /cert|psite|ict|congress|ibm|skillsbuild|bitcoin|bch|cash/, a: "Certificates, honors & events:\n• Dean's Lister — University of Cebu (2025)\n• TOPCIT Level 2 Certified (2026)\n• CASH 3.0 — International Bitcoin Cash Conference (Aug 1–2, 2026, Summit Hotel Cebu)\n• PSITE 7 Cebu ICT Student Congress (Apr 30, 2026)\n• UCLM ICT Student Congress (2024, 2025, 2026)\n• IBM SkillsBuild — Data Fundamentals badge (Nov 26, 2025)\nYou can view the certificates in the certifications section." },
+    { k: /ojt|intern|hire|hiring|available|job|work with|opportunit/, a: "Yes! James is actively looking for a Software Development internship / OJT. Best way to reach him: jamesramos1899@gmail.com" },
     { k: /school|study|college|universit|uclm|bsit|year|student|educat/, a: "He's a 4th-year BS Information Technology student at the University of Cebu Lapu-Lapu and Mandaue (UCLM)." },
-    { k: /contact|email|reach|mail|linkedin|github|social/, a: "📧 jamesramos101604@gmail.com\n🐙 github.com/jamesramos1899-dot\n💼 linkedin.com/in/james-stephen-ramos" },
+    { k: /contact|email|reach|mail|linkedin|github|social/, a: "📧 jamesramos1899@gmail.com\n🐙 github.com/jamesramos1899-dot\n💼 linkedin.com/in/james-ramos-40188a361" },
     { k: /where|location|live|from|based|cebu/, a: "James is based in Cebu, Philippines 🇵🇭" },
-    { k: /who|about|yourself|james/, a: "James Stephen Ramos is a 4th-year BSIT student at UCLM working toward becoming a full-stack developer. He learns by building — HTML, CSS, JavaScript, PHP and MySQL so far — and is now learning React, Node.js and REST APIs." },
+    { k: /who|about|yourself|james/, a: "James Stephen Ramos is a full-stack developer and 4th-year BSIT student at UCLM — a Dean's Lister and TOPCIT Level 2 certified. He builds web and mobile apps end to end with React, Node.js, Express, Laravel and PHP on PostgreSQL / Supabase, MySQL and MongoDB, and started out as a designer at Blueberry Digital Labs." },
     { k: /hobb|fun|free time|interest|beyond/, a: "Outside of code: studying Japanese, solving problems, and turning coffee into side projects ☕" },
   ];
   const answer = q => {
     const s = q.toLowerCase();
     const hit = KB.find(x => x.k.test(s));
-    return hit ? hit.a : "Good question! I don't have that one yet — email James at jamesramos101604@gmail.com and he'll answer personally. You can also ask about his projects, stack, certifications or OJT availability.";
+    return hit ? hit.a : "Good question! I don't have that one yet — email James at jamesramos1899@gmail.com and he'll answer personally. You can also ask about his projects, stack, certifications or OJT availability.";
   };
   function ask(q) {
     q = q.trim(); if (!q) return;
@@ -932,9 +998,9 @@ function addMsg(log, { text, who, me, when }) {
     { sel: '.intro .now', ax: 1, ay: 0.5, dx: 4, text: "I'm a 4th-year BSIT student at UCLM, working toward becoming a full-stack developer." },
     { sel: '.si-bar', ax: 0.55, ay: 0.5, text: 'A quick system check on me — school, year, projects, what I am learning, and my status.' },
     { sel: '#about .block-head', ax: 0.25, ay: 0.5, scroll: '#about', text: "Here's my story — where I study, what I'm learning, and what I'm aiming for." },
-    { sel: '.plist', ax: 0.7, ay: 0.3, scroll: '#projects', text: 'Four projects so far — pick one from the list and watch a mini demo of it play in the window 🖥️' },
-    { sel: '#experience .block-head', ax: 0.34, ay: 0.5, scroll: '#experience', text: 'My journey — from interlinking & design work at Blueberry Digital Labs in senior high to building full-stack projects at UCLM.' },
-    { sel: '#stack .block-head', ax: 0.22, ay: 0.5, scroll: '#stack', text: "Tools I use — the ones tagged 'learning' are what I'm leveling up in right now." },
+    { sel: '.plist', ax: 0.7, ay: 0.3, scroll: '#projects', text: 'Six projects so far, including my AI capstone — pick one from the list and watch a mini demo of it play in the window 🖥️' },
+    { sel: '#experience .block-head', ax: 0.34, ay: 0.5, scroll: '#experience', text: 'My journey — from designing templates for Template.net at Blueberry Digital Labs to building full-stack apps and an AI capstone at UCLM.' },
+    { sel: '#stack .block-head', ax: 0.22, ay: 0.5, scroll: '#stack', text: "The tools I build with — from React and Node.js to Laravel, Supabase and Stripe." },
     { sel: '#certifications .block-head', ax: 0.4, ay: 0.5, scroll: '#certifications', text: 'My certificates — hover one to develop it in color, click to see it full size 🎞️', touchText: 'My certificates — tap any one to open it full size, then swipe to flip through them 🎞️' },
     { sel: '.foot', ax: 0.62, ay: 0.2, scroll: 'bottom', text: 'Looking for an OJT intern? Email me or say hi in the community chat 📬' },
     { sel: '.intro h1', ax: 1, ay: 0.55, dx: 10, scroll: 'top', text: "That's the tour! Tap the guided tour button in the dock to replay it. Thanks for visiting 🙌" },

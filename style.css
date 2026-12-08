@@ -75,6 +75,13 @@ body::before{
 .pill{display:inline-flex;align-items:center;gap:6px;padding:1px 9px;border-radius:8px;background:var(--chip);
   color:var(--text);font-weight:500;white-space:nowrap;line-height:1.75;border:1px solid var(--line)}
 .pill i{font-size:11px}
+.resume-btn{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:9px 16px 9px 13px;border-radius:10px;
+  background:var(--ink);color:var(--ink-text);box-shadow:var(--shadow);transition:transform .15s,gap .15s}
+.resume-btn:hover{transform:translateY(-2px);gap:16px}
+.resume-btn i{font-size:18px}
+.resume-btn b{display:block;font-size:13.5px;font-weight:600;line-height:1.2}
+.resume-btn small{display:block;font-family:var(--mono);font-size:9.5px;opacity:.7}
+.resume-btn .arr{font-size:13px;opacity:.8}
 .socials{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:22px}
 .socials a{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .socials a span{font-size:10px}
@@ -206,6 +213,50 @@ body::before{
 .legend .stat{margin-top:6px;color:var(--text)}
 .legend .stat b{font-size:20px;font-weight:400;display:block}
 
+/* 05 heritagebot */
+.hmap{position:relative;width:150px;height:170px;border:1px solid var(--line);border-radius:12px;background-color:var(--surface);
+  box-shadow:var(--shadow);overflow:hidden;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:25px 25px}
+.hroute{position:absolute;left:28px;top:36px;width:94px;height:102px;border-left:2px dashed var(--faint);border-top:2px dashed var(--faint);
+  border-top-left-radius:18px}
+.hsite{position:absolute;left:108px;top:22px;width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--ink-text);
+  display:grid;place-items:center;font-size:12px;transition:box-shadow .4s}
+.s-heritage.arrived .hsite{box-shadow:0 0 0 6px rgba(34,197,94,.35)}
+.hme{position:absolute;left:22px;top:130px;width:14px;height:14px;border-radius:50%;background:#3b82f6;border:2px solid #fff;
+  box-shadow:0 0 0 4px rgba(59,130,246,.3);transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
+.hdist{position:absolute;right:8px;bottom:6px;font-family:var(--mono);font-size:9px;color:var(--muted)}
+.hstory{width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);
+  font-family:var(--mono);font-size:10px}
+.hstage{color:var(--faint);font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.s-heritage.arrived .hstage{color:#16a34a}
+.hname{font-size:12px;color:var(--text);margin:3px 0 6px}
+.htext{min-height:64px;color:var(--muted);line-height:1.45;font-family:var(--sans);font-size:11px}
+.htext b{color:#3b82f6;font-weight:500;font-family:var(--mono);font-size:9px}
+.hrefs{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--faint);font-size:9px;opacity:0;transition:opacity .4s}
+.hrefs span{color:#3b82f6;margin-right:3px}
+.s-heritage.arrived .hrefs{opacity:1}
+
+/* 06 barangay */
+.breq{width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);
+  font-family:var(--mono);font-size:10px}
+.breq-head{color:var(--faint);font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.breq-doc{font-size:12.5px;color:var(--text);margin-top:3px}
+.breq-who{color:var(--muted);font-size:9.5px;margin-bottom:8px}
+.bsteps{list-style:none;display:flex;flex-direction:column;gap:5px;padding-top:8px;border-top:1px dashed var(--line)}
+.bsteps li{position:relative;padding-left:18px;color:var(--faint);transition:color .3s}
+.bsteps li::before{content:"";position:absolute;left:0;top:2px;width:10px;height:10px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);transition:background .3s,border-color .3s}
+.bsteps li.done{color:var(--text)}
+.bsteps li.done::before{background:#22c55e;border-color:#22c55e}
+.bsteps li.cur{color:var(--text)}
+.bsteps li.cur::before{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+.bside{display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:10px}
+.bpdf,.bjwt{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.bpdf{opacity:.35;transform:translateY(4px);transition:opacity .4s,transform .4s,background .4s,color .4s}
+.bpdf.on{opacity:1;transform:none;background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.bjwt{color:var(--muted)}
+
 /* info panel */
 .pinfo{padding:18px 20px 20px}
 .pinfo.swap{animation:sysPop .45s cubic-bezier(.22,1,.36,1)}
@@ -238,6 +289,11 @@ body::before{
   .scene{gap:14px;transform:scale(.86)}
   .scene.on{transform:scale(.86)}
   .slip{width:150px}
+  .hmap{width:120px}
+  .hroute{width:66px}
+  .hsite{left:80px}
+  .hstory{width:170px}
+  .breq{width:170px}
 }
 
 /* stack */
@@ -556,6 +612,13 @@ body::before{
 @media (prefers-reduced-motion: reduce){ .commit{opacity:1;transform:none} }
 
 /* ================= CERTIFICATIONS: darkroom cards ================= */
+.honors{list-style:none;display:grid;grid-template-columns:1fr;gap:8px;margin-top:22px}
+.honors li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.honors i{font-size:16px;color:var(--accent);width:18px;text-align:center}
+.honors span{flex:1;min-width:0}
+.honors b{display:block;font-size:13px;font-weight:500}
+.honors small{display:block;font-size:11px;color:var(--muted)}
+.honors em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--faint);white-space:nowrap;align-self:flex-start}
 .cert-hint{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:14px}
 .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .cert{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 10px 14px;border-radius:14px;
