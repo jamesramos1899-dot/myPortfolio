@@ -85,7 +85,7 @@
           and data in MySQL, SQL Server, PostgreSQL / Supabase &amp; MongoDB.
         </p>
         <p>
-          So far I've built seven projects, from a QR ordering system to <mark>HeritageBot</mark>, our AI-powered capstone, and <mark>DevDesk</mark>, an IT help desk.
+          So far I've built eight projects, from a QR ordering system to <mark>HeritageBot</mark>, our AI-powered capstone, <mark>DevDesk</mark>, an IT help desk, and <mark>Eventrix</mark>, an event registration system.
           My next step is an <mark>OJT / internship</mark>, where I can learn how real teams
           build and ship software.
         </p>
@@ -113,7 +113,7 @@
         <dl class="si-list">
           <div class="si-row"><dt>school</dt><dd>BSIT · University of Cebu Lapu-Lapu and Mandaue</dd></div>
           <div class="si-row"><dt>year</dt><dd><span class="si-meter"><i></i><i></i><i></i><i class="now"></i></span> 4th year — final stretch</dd></div>
-          <div class="si-row"><dt>projects</dt><dd><b class="si-num" data-to="7">0</b> built &amp; shipped · incl. an AI capstone</dd></div>
+          <div class="si-row"><dt>projects</dt><dd><b class="si-num" data-to="8">0</b> built &amp; shipped · incl. an AI capstone</dd></div>
           <div class="si-row"><dt>toolbox</dt><dd><b class="si-num" data-to="34">0</b> tools · react · node · asp.net · laravel · mysql …</dd></div>
           <div class="si-row"><dt>stack</dt><dd>react · node.js · express · asp.net core · laravel<span class="si-caret">▌</span></dd></div>
           <div class="si-row"><dt>events</dt><dd><span class="si-nw">PSITE 7 ICT Congress 2026</span> · <span class="si-nw">UCLM ICT Student Congress 2024–2026</span> · <span class="si-nw">CASH 3.0 2026</span></dd></div>
@@ -177,6 +177,7 @@
           <li><button class="pitem" role="tab" data-p="4"><span class="pnum">05</span><span class="pname">heritagebot<small>HeritageBot · AI Capstone</small></span><span class="pbar"></span></button></li>
           <li><button class="pitem" role="tab" data-p="5"><span class="pnum">06</span><span class="pname">barangay<small>Barangay Management System</small></span><span class="pbar"></span></button></li>
           <li><button class="pitem" role="tab" data-p="6"><span class="pnum">07</span><span class="pname">devdesk<small>DevDesk · IT Help Desk</small></span><span class="pbar"></span></button></li>
+          <li><button class="pitem" role="tab" data-p="7"><span class="pnum">08</span><span class="pname">eventrix<small>Eventrix · Event Registration</small></span><span class="pbar"></span></button></li>
         </ol>
 
         <!-- browser window -->
@@ -289,6 +290,23 @@
                 <li><b>tom</b> → resolved ✓</li>
               </ol>
             </div>
+
+            <!-- 08: an event gets approved, seats fill until registration closes, then a certificate is issued -->
+            <div class="scene s-event">
+              <div class="evt">
+                <p class="evt-head"><span>event · seminar</span><span id="evStatus" class="e-pending">pending</span></p>
+                <p class="evt-title">Intro to Cloud Computing</p>
+                <p class="evt-meta">dec 18 · 1:00 pm · room 301</p>
+                <p class="evt-seats"><span>seats <b id="evSeats">0/40</b></span><span id="evNote">awaiting admin</span></p>
+                <div class="evt-bar"><i id="evFill"></i></div>
+              </div>
+              <div class="ecert" id="evCert">
+                <p class="ecert-k">certificate of participation</p>
+                <p class="ecert-name">Ana Reyes</p>
+                <p class="ecert-ev">Intro to Cloud Computing</p>
+                <p class="ecert-id">id · EVX-7F3A2C · pdf ↓</p>
+              </div>
+            </div>
           </div>
 
           <div class="pinfo">
@@ -319,6 +337,13 @@
           <h3>Looking for: Software Development OJT</h3>
           <p>Open to internship opportunities — eager to learn from a real dev team and contribute.</p>
           <p class="diff"><span class="pending">~ ojt</span><span class="pending">~ real-team experience</span></p>
+        </li>
+        <li class="commit">
+          <span class="node"></span>
+          <div class="c-meta"><code class="hash">b81e5f3</code><span class="ref">tag: dec-2026</span><span class="when">dec 2026</span></div>
+          <h3>Eventrix — event registration &amp; management system</h3>
+          <p>Built a full-stack event platform: organizers post events with seat limits, admins approve them, attendees register and download PDF certificates once their attendance is recorded. Registration runs in a database transaction so no event gets overbooked. A C# ASP.NET Core Web API with EF Core and SQL Server, JWT/BCrypt auth for three roles, CSV reports and Swagger docs, with a React front end.</p>
+          <p class="diff"><span>+ eventrix</span><span>+ transactions</span><span>+ pdf-certificates</span><span>+ attendance</span></p>
         </li>
         <li class="commit">
           <span class="node"></span>

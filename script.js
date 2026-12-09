@@ -346,6 +346,13 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       stack: ['C#', 'ASP.NET Core', 'EF Core', 'SQL Server', 'React', 'Tailwind CSS'],
       link: 'https://github.com/jamesramos1899-dot/DevDesk',
     },
+    {
+      slug: 'eventrix', title: 'Eventrix: Event Registration & Management System', type: 'full-stack web app · dec 2026',
+      problem: 'Seminars and school events are run on sign-up sheets and group chats, so seats get overbooked, attendance is guessed and certificates are made by hand.',
+      built: ['Attendees search and filter events, register or cancel, and download a PDF participation certificate once their attendance is recorded', 'Organizers create events with seat limits and agendas, export participant lists and take attendance; admins approve or reject each event first', 'A C# ASP.NET Core Web API with EF Core and SQL Server; registration runs in a serializable transaction so seats cannot be overbooked, with JWT/BCrypt auth for three roles, CSV reports and Swagger docs'],
+      stack: ['C#', 'ASP.NET Core', 'EF Core', 'SQL Server', 'React', 'Tailwind CSS', 'QuestPDF'],
+      link: 'https://github.com/jamesramos1899-dot/Eventrix',
+    },
   ];
   const GH = 'https://github.com/jamesramos1899-dot';
   const items = $$('.pitem', root), scenes = $$('.scene', root);
@@ -533,7 +540,34 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     deskTimer = setInterval(step, 1300);
   };
 
-  const sceneStart = [sQR, sJP, sShop, sHotel, sHeritage, sBrgy, sDesk];
+  /* ---------- scene 8: eventrix approval → seats fill → certificate ---------- */
+  let evTimer = null;
+  const EVX = [
+    { status: 'pending', cls: 'e-pending', seats: 0, note: 'awaiting admin' },
+    { status: 'approved', cls: 'e-approved', seats: 14, note: 'open' },
+    { status: 'approved', cls: 'e-approved', seats: 33, note: 'open' },
+    { status: 'full', cls: 'e-full', seats: 40, note: 'closed' },
+    { status: 'full', cls: 'e-full', seats: 40, note: 'closed', cert: true },
+  ];
+  const sEvent = () => {
+    clearInterval(evTimer);
+    const st = el('evStatus'), cert = el('evCert');
+    let k = 0;
+    const step = () => {
+      const i = Math.min(k % (EVX.length + 1), EVX.length - 1);   // one extra beat holding the certificate
+      const s = EVX[i];
+      st.textContent = s.status; st.className = s.cls;
+      el('evSeats').textContent = `${s.seats}/40`;
+      el('evNote').textContent = s.note;
+      el('evFill').style.width = `${s.seats / 40 * 100}%`;
+      cert.classList.toggle('on', !!s.cert);
+      k++;
+    };
+    step();
+    evTimer = setInterval(step, 1300);
+  };
+
+  const sceneStart = [sQR, sJP, sShop, sHotel, sHeritage, sBrgy, sDesk, sEvent];
   select(0);
 })();
 
@@ -650,13 +684,14 @@ function addMsg(log, { text, who, me, when }) {
   const KB = [
     { k: /\b(hi|hello|hey|yo|kumusta|musta)\b/, a: "Hey! 👋 I'm James's portfolio assistant. Ask me about his projects, stack, certifications, or how to reach him." },
     { k: /resume|résumé|\bcv\b/, a: "You can open James's résumé (PDF) from the \"View my résumé\" button at the top of the page, the 📄 icon in the dock, or the footer." },
-    { k: /experience|blueberry|template\.net|designer|worked|work exp/, a: "Experience so far:\n• Designer at Blueberry Digital Labs (2023) — templates, layouts and visual content for Template.net, used by a global user base\n• HeritageBot capstone (2026) — UI design for all three user roles, system planning, and co-author of the research manuscript\n• 7 full-stack projects, most recently DevDesk (C# / ASP.NET Core)\n• Now looking for a Software Development OJT / internship" },
+    { k: /experience|blueberry|template\.net|designer|worked|work exp/, a: "Experience so far:\n• Designer at Blueberry Digital Labs (2023) — templates, layouts and visual content for Template.net, used by a global user base\n• HeritageBot capstone (2026) — UI design for all three user roles, system planning, and co-author of the research manuscript\n• 8 full-stack projects, most recently Eventrix and DevDesk (C# / ASP.NET Core)\n• Now looking for a Software Development OJT / internship" },
     { k: /dean|honor|topcit|award/, a: "Honors:\n• Dean's Lister — Academic Excellence Award, University of Cebu (2025)\n• TOPCIT Level 2 Certified — Test of Practical Competency in IT (2026)" },
     { k: /stack|tech|language|skill|tool|know|use/, a: "James works across the stack:\n• Languages — JavaScript, C#, PHP, Java, C, SQL\n• Frontend — React, Vite, Tailwind CSS, Livewire\n• Backend — Node.js, Express, ASP.NET Core, Laravel, REST APIs\n• Data — PostgreSQL, Supabase, MySQL, SQL Server, MongoDB\n• Auth & integrations — JWT, bcrypt, OTP, role-based access, Stripe, Cloudinary\n• Tools — Git/GitHub, VS Code, Visual Studio, Postman, Swagger, Vercel" },
     { k: /heritage|capstone|fort san pedro|magellan|tour guide|flutter|gemini/, a: "HeritageBot is James's capstone (Jun–Nov 2026): a GPS-aware mobile app that generates AI historical narratives for Cebu heritage sites, grounded in a source-backed knowledge base (RAG), with translation and text-to-speech. James designed the interfaces for all three roles (tourist, community contributor, administrator), led system planning (use cases, workflows, ER diagrams) and co-authored the research manuscript. Built with Flutter, Firebase and Gemini AI." },
     { k: /barangay|clearance|indigency|residency/, a: "The Barangay Management System (Nov 2026) is a resident portal for Barangay Clearance, Residency and Indigency requests with status tracking and PDF downloads, plus an admin dashboard for residents, officials, events and approvals. JWT auth and CSV/print reports. Built with React, Vite, Tailwind, Node.js, Express and MySQL." },
+    { k: /eventrix|eventflow|event registration|event management|seminar|workshop|attendance|organi[sz]er|overbook/, a: "Eventrix (Dec 2026) is an event registration and management system. Attendees search and filter events, register or cancel, see their registration history and download a PDF participation certificate after attending. Organizers create events with seat limits and agendas, export participant lists to CSV and record attendance. Admins approve or reject events, manage users and categories, watch the activity log and run reports. Registration runs in a serializable transaction so events can't be overbooked. Built with a C# ASP.NET Core Web API, Entity Framework Core and SQL Server, JWT + BCrypt auth for three roles, QuestPDF certificates, Swagger docs, and a React + Tailwind front end." },
     { k: /devdesk|help ?desk|ticket|asp\.?net|c#|csharp|\.net|sql server|technician/, a: "DevDesk (Dec 2026) is an IT help desk and ticket management system. Employees submit tickets with a category and priority, admins assign them to technicians (with each technician's workload shown), and technicians move them through In Progress, On Hold and Resolved. Every assignment and status change is logged. Admins also get dashboard statistics, user and category management, and date-range reports with CSV export. Built with a C# ASP.NET Core Web API, Entity Framework Core and SQL Server, JWT + BCrypt auth for three roles, Swagger docs, and a React + Tailwind front end." },
-    { k: /project|built|build|portfolio|work on|made/, a: "He's built 7 projects:\n• DevDesk — IT help desk & ticketing (C#, ASP.NET Core, SQL Server, React)\n• HeritageBot — AI capstone: GPS-aware heritage narratives (Flutter, Firebase, Gemini)\n• Barangay Management System — resident requests & admin dashboard (React, Node, MySQL)\n• Nihongo Learning Platform — Japanese lessons, scored quizzes & admin panel (PHP, MySQL)\n• AISTAY — hotel booking with JWT, Stripe & Cloudinary (React, Node, MongoDB)\n• E-Commerce Web App — store with Stripe & Filament admin (Laravel, Livewire)\n• Mini QR Ordering System — scan a table QR & order from your phone" },
+    { k: /project|built|build|portfolio|work on|made/, a: "He's built 8 projects:\n• Eventrix — event registration, attendance & PDF certificates (C#, ASP.NET Core, SQL Server, React)\n• DevDesk — IT help desk & ticketing (C#, ASP.NET Core, SQL Server, React)\n• HeritageBot — AI capstone: GPS-aware heritage narratives (Flutter, Firebase, Gemini)\n• Barangay Management System — resident requests & admin dashboard (React, Node, MySQL)\n• Nihongo Learning Platform — Japanese lessons, scored quizzes & admin panel (PHP, MySQL)\n• AISTAY — hotel booking with JWT, Stripe & Cloudinary (React, Node, MongoDB)\n• E-Commerce Web App — store with Stripe & Filament admin (Laravel, Livewire)\n• Mini QR Ordering System — scan a table QR & order from your phone" },
     { k: /qr|order|restaurant|menu/, a: "The Mini QR Ordering System lets diners scan a QR code at their table, browse the menu and order straight from their phone — no app install. Built with PHP, MySQL and JavaScript." },
     { k: /nihongo|japan|日本/, a: "The Nihongo Learning Platform (Aug 2026) teaches Hiragana, Katakana, Kanji, vocabulary and grammar, with scored quizzes, progress tracking, achievements and an admin panel. Built with PHP, MySQL and JavaScript. James is learning 日本語 himself!" },
     { k: /aistay|hotel|booking|reserv/, a: "AISTAY (Apr–May 2026) is a full-stack hotel booking platform: room search, reservations, guest reviews and support messaging, with JWT auth and role-based access, Stripe payments and Cloudinary storage. Built with React, Node.js, Express and MongoDB." },
@@ -1029,7 +1064,7 @@ function addMsg(log, { text, who, me, when }) {
     { sel: '.intro .now', ax: 1, ay: 0.5, dx: 4, text: "I'm a 4th-year BSIT student at UCLM, working toward becoming a full-stack developer." },
     { sel: '.si-bar', ax: 0.55, ay: 0.5, text: 'A quick system check on me — school, year, projects, what I am learning, and my status.' },
     { sel: '#about .block-head', ax: 0.25, ay: 0.5, scroll: '#about', text: "Here's my story — where I study, what I'm learning, and what I'm aiming for." },
-    { sel: '.plist', ax: 0.7, ay: 0.3, scroll: '#projects', text: 'Seven projects so far, including my AI capstone — pick one from the list and watch a mini demo of it play in the window 🖥️' },
+    { sel: '.plist', ax: 0.7, ay: 0.3, scroll: '#projects', text: 'Eight projects so far, including my AI capstone — pick one from the list and watch a mini demo of it play in the window 🖥️' },
     { sel: '#experience .block-head', ax: 0.34, ay: 0.5, scroll: '#experience', text: 'My journey — from designing templates for Template.net at Blueberry Digital Labs to building full-stack apps and an AI capstone at UCLM.' },
     { sel: '#stack .block-head', ax: 0.22, ay: 0.5, scroll: '#stack', text: "The tools I build with — from React and Node.js to Laravel, Supabase and Stripe." },
     { sel: '#certifications .block-head', ax: 0.4, ay: 0.5, scroll: '#certifications', text: 'My certificates — hover one to develop it in color, click to see it full size 🎞️', touchText: 'My certificates — tap any one to open it full size, then swipe to flip through them 🎞️' },
